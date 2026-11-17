@@ -7,8 +7,8 @@ Una aplicación web que permite a pequeñas empresas de eventos registrar y most
 
 ## Integrantes del grupo
 
-- JHORDYN MARCO CORDOVA RIVERA	
-- CHARLIE JOSE LANCHE JIMENEZ
-- MIGUEL MOISES MOREIRA MORAN	
-- ABEL DANIEL MOREIRA MORENO
-- ABRAHAN EMANUEL RIVERA CHOEZ
+- Jhordyn Marco Cordova Rivera
+- Charlie Jose Lanche Jimenez
+- Miguel Moises Moreira Moran
+- Abel Daniel Moreira Moreno
+- Abrahan Emanuel Rivera Choez
