@@ -1,4 +1,4 @@
-# Tema
+# Tema Grupo 6
 
 > Catálogo de Servicios para Empresas de Eventos
 
