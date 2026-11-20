@@ -64,10 +64,11 @@ DAWproyecto/
 
 | Integrante | Parte 1: Página Estática + JS | Parte 2: Módulo CRUD |
 |---|---|---|
-| - | `servicios.html` + `servicios.js` (Filtros del catálogo) | `crud-clientes.html` + `crud-clientes.js` (Gestión de clientes) |
-| - | `galeria.html` + `galeria.js` (Visor y carrusel de fotos) | `crud-pedidos.html` + `crud-pedidos.js` (Gestión de pedidos) |
-| - | `cotizador.html` + `cotizador.js` (Cálculo de presupuestos) | `crud-reservas.html` + `crud-reservas.js` (Gestión de reservas) |
-| - | `contacto.html` + `contacto.js` (Preguntas frecuentes) | `crud-personal.html` + `crud-personal.js` (Gestión de personal) |
+| Cordova Jhordyn | `nosotros.html` + `nosotros.js` (Presentación institucional) | `crud-servicios.html` + `crud-servicios.js` (Gestión de servicios) |
+| Lanche Jiminez | `servicios.html` + `servicios.js` (Filtros del catálogo) | `crud-clientes.html` + `crud-clientes.js` (Gestión de clientes) |
+| Moreira Miguel | `galeria.html` + `galeria.js` (Visor y carrusel de fotos) | `crud-pedidos.html` + `crud-pedidos.js` (Gestión de pedidos) |
+| Moreira Abel | `cotizador.html` + `cotizador.js` (Cálculo de presupuestos) | `crud-reservas.html` + `crud-reservas.js` (Gestión de reservas) |
+| Rivera Abraham | `contacto.html` + `contacto.js` (Preguntas frecuentes) | `crud-personal.html` + `crud-personal.js` (Gestión de personal) |
 
 ## Enlaces Rápidos (desde cualquier archivo en `pages/`)
 
