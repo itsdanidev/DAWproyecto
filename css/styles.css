@@ -1,0 +1,248 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Syne:wght@700;800&display=swap");
+
+:root {
+  /* ---------- Colores de marca ---------- */
+  --color-ink: #15120f;          /* Titulares, texto principal, bordes */
+  --color-paper: #f3f0ea;        /* Fondo universal */
+  --color-action: #e8622c;       /* Botones primarios, estados activos */
+  --color-action-hover: #d45220; /* Hover del botón primario */
+  --color-peach: #f7c5a8;        /* Bloques gráficos, subrayados */
+  --color-sand: #ddd3ab;         /* Tarjetas secundarias, etiquetas */
+  --color-navy: #0e2a4f;         /* Admin / back-office */
+  --color-muted: #6b645c;        /* Texto secundario, metadatos */
+  --color-line: #d9d3c8;         /* Líneas finas y separadores */
+  --color-white: #ffffff;
+
+  /* ---------- Feedback funcional ---------- */
+  --color-success: #2f7d4f;
+  --color-success-surface: #eaf4ee;
+  --color-warning: #c98a12;
+  --color-warning-surface: #fdf6e2;
+  --color-error: #b3261e;
+  --color-error-surface: #fde8e8;
+
+  /* ---------- Roles de superficie (tokens del sistema) ---------- */
+  --surface: #fcf9f3;
+  --surface-dim: #dcdad4;
+  --surface-bright: #fcf9f3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6f3ed;
+  --surface-container: #f0eee8;
+  --surface-container-high: #ebe8e2;
+  --surface-container-highest: #e5e2dc;
+  --surface-variant: #e5e2dc;
+  --surface-tint: #a93800;
+  --background: #fcf9f3;
+  --on-background: #1c1c18;
+  --on-surface: #1c1c18;
+  --on-surface-variant: #594139;
+  --inverse-surface: #31312d;
+  --inverse-on-surface: #f3f0ea;
+  --outline: #8c7168;
+  --outline-variant: #e0bfb5;
+
+  /* ---------- Roles primary / secondary / tertiary ---------- */
+  --primary: #a53600;
+  --on-primary: #ffffff;
+  --primary-container: #c94c16;
+  --on-primary-container: #fffbff;
+  --inverse-primary: #ffb59b;
+  --primary-fixed: #ffdbcf;
+  --primary-fixed-dim: #ffb59b;
+  --on-primary-fixed: #380d00;
+  --on-primary-fixed-variant: #812900;
+
+  --secondary: #7c563f;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffcdb0;
+  --on-secondary-container: #7a553e;
+  --secondary-fixed: #ffdbc8;
+  --secondary-fixed-dim: #edbca0;
+  --on-secondary-fixed: #2e1504;
+  --on-secondary-fixed-variant: #613f29;
+
+  --tertiary: #655f3e;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #b4ab85;
+  --on-tertiary-container: #453f22;
+  --tertiary-fixed: #ede3ba;
+  --tertiary-fixed-dim: #d0c79f;
+  --on-tertiary-fixed: #201c03;
+  --on-tertiary-fixed-variant: #4d4729;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  /* ---------- Tipografía: familias ---------- */
+  --font-headline: "Syne", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---------- Tipografía: tamaños ---------- */
+  --fs-headline-xl: 56px;
+  --fs-headline-xl-mobile: 36px;
+  --fs-headline-lg: 40px;
+  --fs-headline-lg-mobile: 28px;
+  --fs-headline-md: 26px;
+  --fs-headline-sm: 20px;
+  --fs-body-lg: 18px;
+  --fs-body-md: 16px;
+  --fs-body-sm: 14px;
+  --fs-label-eyebrow: 12px;
+  --fs-label-md: 14px;
+  --fs-label-sm: 12px;
+
+  /* ---------- Tipografía: interlineado ---------- */
+  --lh-headline-xl: 60px;
+  --lh-headline-xl-mobile: 40px;
+  --lh-headline-lg: 44px;
+  --lh-headline-lg-mobile: 32px;
+  --lh-headline-md: 30px;
+  --lh-headline-sm: 24px;
+  --lh-body-lg: 28px;
+  --lh-body-md: 26px;
+  --lh-body-sm: 22px;
+  --lh-label-eyebrow: 16px;
+  --lh-label-md: 20px;
+  --lh-label-sm: 16px;
+
+  /* ---------- Tipografía: pesos ---------- */
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* ---------- Tipografía: letter-spacing ---------- */
+  --ls-headline-xl: -0.03em;
+  --ls-headline-xl-mobile: -0.02em;
+  --ls-headline-lg: -0.02em;
+  --ls-headline-md: -0.01em;
+  --ls-headline-sm: 0;
+  --ls-eyebrow: 0.08em;
+
+  /* ---------- Radios ---------- */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+  --radius-card: 14px;   /* Tarjetas y paneles */
+  --radius-input: 10px;  /* Inputs y formularios */
+  --radius-pill: 9999px; /* Botones, chips, etiquetas */
+  --radius-checkbox: 4px;
+
+  /* ---------- Espaciado ---------- */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --gutter: 1.5rem;
+  --margin: 1.5rem;
+
+  /* ---------- Layout ---------- */
+  --max-width: 1200px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --gutter-tablet: 20px;
+  --margin-tablet: 32px;
+  --gutter-mobile: 16px;
+  --margin-mobile: 16px;
+
+  /* ---------- Bordes y elevación (sin sombras difusas) ---------- */
+  --border-line: 1px solid var(--color-line);
+  --border-ink: 1px solid var(--color-ink);
+  --border-control: 1.5px solid var(--color-ink);
+  --shadow-offset: 4px 4px 0 0 var(--color-ink); /* Hover de tarjetas / hero */
+  --offset-plate: 8px;                           /* Desfase de placas de color */
+
+  /* ---------- Acentos ---------- */
+  --underline-thickness: 4px;
+  --underline-width: 56px; /* Entre 48px y 64px */
+  --underline-gap: 8px;
+
+  /* ---------- Componentes ---------- */
+  --input-height: 48px;
+  --control-size: 20px;
+  --card-padding: 24px;
+
+  /* ---------- Transiciones ---------- */
+  --transition-fast: 150ms ease;
+}
+
+/* ==========================================================================
+   Base mínima (opcional, se puede borrar si no la quieres)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-headline-xl-mobile);
+  line-height: 1.1;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-headline-xl-mobile);
+}
+h2 {
+  font-size: var(--fs-headline-lg-mobile);
+  line-height: 1.15;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-headline-lg);
+}
+h3 {
+  font-size: var(--fs-headline-md);
+  line-height: 1.15;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-headline-md);
+}
+h4 {
+  font-size: var(--fs-headline-sm);
+  line-height: 1.2;
+  font-weight: var(--fw-bold);
+}
+
+@media (min-width: 1024px) {
+  h1 { font-size: var(--fs-headline-xl); line-height: 1.07; letter-spacing: var(--ls-headline-xl); }
+  h2 { font-size: var(--fs-headline-lg); line-height: 1.1; }
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--margin-mobile);
+}
+@media (min-width: 768px)  { .container { padding-inline: var(--margin-tablet); } }
+@media (min-width: 1024px) { .container { padding-inline: var(--margin); } }
+
+/* Eyebrow: etiquetas en mayúsculas*/
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-label-eyebrow);
+  line-height: var(--lh-label-eyebrow);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
