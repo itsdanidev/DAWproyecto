@@ -22,8 +22,13 @@ DAWproyecto/
 ├── README.md                   # Documentación del proyecto
 │
 ├── css/
-│   └── styles.css              # Estilos globales del sitio
-│
+│   └── styles.css               # Estilos globales del sitio
+│   ├── index.css                # Estilo para el index.html
+│   ├── nosotros.css             # Estilo para el nosotros.html
+│   ├── servicios.css            # Estilo para el servicios.html
+│   ├── galeria.css              # Estilo para el galeria.html
+│   ├── cotizador.css            # Estilo para el cotizador.html
+│   ├── contacto.css             # Estilo para el contacto.html
 ├── js/
 │   ├── # Parte 1: Interactividad
 │   ├── nosotros.js             # Acordeón informativo
