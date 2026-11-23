@@ -11,13 +11,12 @@
   <style>
     .cotizador-encabezado {
       background-color: #f3f1ec;
-      padding: 2rem 1rem;
-      text-align: center;
+      padding-block: 2rem;
       border-bottom: 1px solid var(--color-borde);
     }
 
     .cotizador-encabezado h1 {
-      color: #22211e;
+      color: var(--color-texto);
       margin-bottom: 0.5rem;
       font-size: clamp(1.5rem, 5vw, 2.3rem);
       line-height: 1.2;
@@ -133,7 +132,7 @@
             <button class="boton boton-principal" type="submit">Calcular presupuesto</button>
             <button class="boton boton-secundario" type="reset">Limpiar</button>
           </div>
-          <p class="mensaje-formulario" id="mensaje-formulario" role="status" aria-live="polite"></p>
+          <p class="mensaje-formulario" id="mensaje-formulario" style="display: none;" role="status" aria-live="polite"></p>
         </form>
       </div>
 
