@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abel Daniel Moreira Moreno">
+  <meta name="description" content="Cotizador de servicios para eventos">
+  <title>Cotizador | Eventos</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/cotizador.css">
+  <style>
+    .cotizador-encabezado {
+      background-color: #f3f1ec;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--color-borde);
+    }
+
+    .cotizador-encabezado h1 {
+      color: #22211e;
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+
+    #formulario-cotizador {
+      background-color: var(--color-blanco);
+    }
+  </style>
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="container sitio-header__contenido">
+      <a class="sitio-logo" href="../index.html">EventoPlus</a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="#evento">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#cotizador" aria-current="page">Cotizador</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cotizador-encabezado" id="evento">
+      <div class="container cotizador-hero">
+        <p class="subtitulo-hero" style="color: var(--color-texto);">Presupuesto para eventos</p>
+        <h1>Cotizador de Presupuesto Referencial</h1>
+        <p>Selecciona tu tipo de evento, cantidad de invitados y los servicios que requieres para estimar tu presupuesto.</p>
+      </div>
+    </section>
+
+    <section class="container cotizador-layout" id="cotizador" aria-labelledby="titulo-cotizador">
+      <div class="panel cotizador-panel">
+        <h2 id="titulo-cotizador">Especificaciones del evento</h2>
+        <p class="texto-secundario">Ingresa los datos del evento para calcular los costos base y adicionales.</p>
+
+        <form id="formulario-cotizador" novalidate>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="tipo-evento">Tipo de evento</label>
+              <select id="tipo-evento" name="tipoEvento">
+                <option value="">Selecciona una opción</option>
+                <option value="social">Evento social ($300)</option>
+                <option value="corporativo">Evento corporativo ($450)</option>
+                <option value="boda">Boda ($700)</option>
+                <option value="infantil">Evento infantil ($250)</option>
+              </select>
+              <small class="mensaje-error" id="error-tipo-evento"></small>
+            </div>
+
+            <div class="campo">
+              <label for="cantidad-invitados">Cantidad de invitados ($12 c/u)</label>
+              <input id="cantidad-invitados" name="invitados" type="number" placeholder="Ej. 80">
+              <small class="mensaje-error" id="error-cantidad-invitados"></small>
+            </div>
+
+            <div class="campo">
+              <label for="fecha-evento">Fecha del evento</label>
+              <input id="fecha-evento" name="fechaEvento" type="date">
+              <small class="mensaje-error" id="error-fecha-evento"></small>
+            </div>
+
+            <div class="campo">
+              <label for="ciudad-evento">Ciudad y cantón</label>
+              <input id="ciudad-evento" name="ciudadEvento" type="text" placeholder="Guayaquil / Samborondón">
+            </div>
+
+            <fieldset class="campo campo-completo">
+              <legend>Modalidad de locación</legend>
+              <div class="opciones">
+                <label><input type="radio" name="modalidad" value="interior" checked> Interior climatizado</label>
+                <label><input type="radio" name="modalidad" value="exterior"> Exterior / Campestre</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="campo campo-completo">
+              <legend>Horario del evento</legend>
+              <div class="opciones">
+                <label><input type="radio" name="horario" value="dia"> Día (Tarifa estándar)</label>
+                <label><input type="radio" name="horario" value="noche"> Noche (+$50 recargo)</label>
+              </div>
+              <small class="mensaje-error" id="error-horario"></small>
+            </fieldset>
+          </div>
+
+          <div class="servicios-seccion" id="servicios">
+            <h3>Servicios adicionales</h3>
+            <fieldset class="form-grid">
+              <legend class="visually-hidden">Selección de servicios adicionales</legend>
+              <label class="servicio-item">
+                <input type="checkbox" name="servicios" value="decoracion" data-precio="120">
+                <span>Decoración ($120)</span>
+              </label>
+              <label class="servicio-item">
+                <input type="checkbox" name="servicios" value="musica" data-precio="180">
+                <span>Música y DJ ($180)</span>
+              </label>
+              <label class="servicio-item">
+                <input type="checkbox" name="servicios" value="animacion" data-precio="150">
+                <span>Animación ($150)</span>
+              </label>
+              <label class="servicio-item">
+                <input type="checkbox" name="servicios" value="manteleria" data-precio="80">
+                <span>Mantelería ($80)</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="form-acciones">
+            <button class="boton boton-principal" type="submit">Calcular presupuesto</button>
+            <button class="boton boton-secundario" type="reset">Limpiar</button>
+          </div>
+          <p class="mensaje-formulario" id="mensaje-formulario" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="panel resultado-panel" aria-labelledby="titulo-resultado">
+        <h2 id="titulo-resultado">Resumen del presupuesto</h2>
+        <p class="texto-secundario">Detalle calculado según los datos seleccionados.</p>
+
+        <div id="detalle-presupuesto" class="detalle-presupuesto">
+          <p>Selecciona las opciones y presiona "Calcular presupuesto" para ver el desglose.</p>
+        </div>
+
+        <div class="total-caja">
+          <span>TOTAL ESTIMADO:</span>
+          <output id="total-resaltado" class="total-valor" aria-live="polite">$0.00</output>
+          <small>USD</small>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="sitio-footer" id="contacto">
+    <div class="container footer-contenido">
+      <div class="footer-info">
+        <h3>EventoPlus - Grupo 6</h3>
+        <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+        <p>Estudiante: Abel Daniel Moreira Moreno</p>
+      </div>
+      <div class="footer-enlaces">
+        <a href="../index.html">Inicio</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="container footer-copy">
+      <p>&copy; 2025 EventoPlus. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../js/cotizador.js"></script>
+</body>
+</html>
