@@ -7,6 +7,8 @@ const totalResaltado = document.querySelector("#total-resaltado");
 const detallePresupuesto = document.querySelector("#detalle-presupuesto");
 const mensajeFormulario = document.querySelector("#mensaje-formulario");
 
+mensajeFormulario.style.display = "none";
+
 const preciosBase = {
   social: 300,
   corporativo: 450,
@@ -27,6 +29,7 @@ function limpiarTodo() {
   document.querySelectorAll(".mensaje-error").forEach((error) => (error.textContent = ""));
   mensajeFormulario.textContent = "";
   mensajeFormulario.style.color = "";
+  mensajeFormulario.style.display = "none";
 }
 
 function validarFormulario() {
@@ -58,6 +61,7 @@ function validarFormulario() {
 
   if (!formularioValido) {
     mensajeFormulario.textContent = "Revisa los campos marcados antes de continuar.";
+    mensajeFormulario.style.display = "block";
     const primerError = document.querySelector('[aria-invalid="true"]');
     if (primerError) {
       primerError.focus();
@@ -100,6 +104,7 @@ formulario.addEventListener("submit", (evento) => {
     calcularPresupuesto();
     mensajeFormulario.textContent = "Presupuesto calculado correctamente.";
     mensajeFormulario.style.color = "var(--color-exito)";
+    mensajeFormulario.style.display = "block";
   }
 });
 
@@ -111,6 +116,7 @@ formulario.addEventListener("input", (evento) => {
     mensajeError.textContent = "";
   }
   mensajeFormulario.textContent = "";
+  mensajeFormulario.style.display = "none";
 });
 
 formulario.addEventListener("reset", () => {
