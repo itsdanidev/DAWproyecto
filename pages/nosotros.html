@@ -8,7 +8,11 @@
   <title>Nosotros | EventoPlus</title>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/nosotros.css">
-  <style></style>
+  <style>
+    h2 + p {
+      margin-top: 0.4rem;
+    }
+  </style>
 </head>
 <body>
   <header class="sitio-header">
@@ -26,6 +30,78 @@
   </header>
 
   <main class="container" style="padding-block: 2rem;">
+    <section class="panel" id="presentacion">
+      <h1>Sobre EventoPlus</h1>
+      <p class="texto-secundario">Desde <time datetime="2020">2020</time>, ayudamos a familias y empresas a organizar eventos inolvidables en todo el Ecuador con <mark>atención personalizada</mark>.</p>
+    </section>
+
+    <section class="mision-vision">
+      <article class="panel tarjeta">
+        <h2>Nuestra Misión</h2>
+        <p>Brindar servicios integrales para eventos sociales y corporativos con calidad, puntualidad y precios claros.</p>
+      </article>
+      <article class="panel tarjeta">
+        <h2>Nuestra Visión</h2>
+        <p>Ser la plataforma líder de planificación de eventos para pequeñas y medianas celebraciones en la región.</p>
+      </article>
+    </section>
+
+    <section class="panel" id="acordeon-historia">
+      <h2>Nuestra Historia y Valores</h2>
+      <p>Haz clic en cada apartado para conocer más detalles sobre cómo trabajamos.</p>
+
+      <div class="acordeon-lista">
+        <div class="acordeon-item">
+          <button class="acordeon-boton" type="button">¿Cómo nació EventoPlus? +</button>
+          <div class="acordeon-contenido" style="display: none;">
+            <p>Nacimos como un emprendimiento local de coordinación de eventos familiares, uniendo salones, música y decoración en un solo catálogo.</p>
+          </div>
+        </div>
+        <div class="acordeon-item">
+          <button class="acordeon-boton" type="button">Nuestros valores principales +</button>
+          <div class="acordeon-contenido" style="display: none;">
+            <p>Trabajamos con transparencia en los presupuestos, compromiso en cada entrega y creatividad para adaptarnos a tu presupuesto.</p>
+          </div>
+        </div>
+        <div class="acordeon-item">
+          <button class="acordeon-boton" type="button">Cobertura y experiencia +</button>
+          <div class="acordeon-contenido" style="display: none;">
+            <p>Contamos con más de 150 eventos realizados entre bodas, fiestas infantiles y reuniones empresariales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque-equipo" id="equipo">
+      <h2>Nuestro Equipo</h2>
+      <p>Profesionales dedicados a cuidar cada detalle de tu celebración.</p>
+      <div class="grid-equipo">
+        <article class="panel tarjeta-equipo">
+          <figure class="avatar-caja" style="background-color: #fde8df;">
+            <span>🎤</span>
+            <figcaption>Coordinación General</figcaption>
+          </figure>
+          <h3>Jhordyn Cordova</h3>
+          <p>Director de Operaciones y logística de salones.</p>
+        </article>
+        <article class="panel tarjeta-equipo">
+          <figure class="avatar-caja" style="background-color: #e6f2ec;">
+            <span>🎨</span>
+            <figcaption>Diseño y Decoración</figcaption>
+          </figure>
+          <h3>Abel Moreira</h3>
+          <p>Especialista en ambientación, mantelería y arreglos.</p>
+        </article>
+        <article class="panel tarjeta-equipo">
+          <figure class="avatar-caja" style="background-color: #ebe8f5;">
+            <span>🎧</span>
+            <figcaption>Audio y Animación</figcaption>
+          </figure>
+          <h3>Charlie Lanche</h3>
+          <p>Encargado de música, sonido profesional y animación.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="sitio-footer" id="contacto">
@@ -38,8 +114,8 @@
         </div>
         <div class="footer-enlaces">
           <a href="../index.html">Inicio</a>
-          <a href="#cotizador">Cotizador</a>
-          <a href="#contacto">Contacto</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
         </div>
       </div>
       <div class="footer-copy">

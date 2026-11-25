@@ -1,1 +1,84 @@
+#presentacion {
+  margin-bottom: 1.5rem;
+}
 
+h2 {
+  margin-bottom: 0.25rem;
+}
+
+h2::before {
+  content: "◆ ";
+  color: var(--color-primario);
+}
+
+.mision-vision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.acordeon-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.acordeon-item > .acordeon-boton {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.acordeon-boton:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.acordeon-contenido p {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-top: none;
+  font-size: 0.9rem;
+}
+
+.bloque-equipo {
+  margin-top: 1.5rem;
+}
+
+.grid-equipo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.avatar-caja {
+  padding: 1.25rem;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.avatar-caja span {
+  font-size: 2rem;
+  display: block;
+}
+
+button[type="button"] {
+  transition: color 150ms ease;
+}
+
+@media (max-width: 768px) {
+  .mision-vision,
+  .grid-equipo {
+    grid-template-columns: 1fr;
+  }
+}

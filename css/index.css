@@ -1,1 +1,69 @@
+#portada {
+  text-align: center;
+  margin-bottom: 2rem;
+}
 
+h2 {
+  margin-bottom: 0.25rem;
+}
+
+h2::before {
+  content: "◆ ";
+  color: var(--color-primario);
+}
+
+.bloque-inicio {
+  margin-bottom: 2rem;
+}
+
+.tarjetas-inicio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lista-crud {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lista-crud > li {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+a[href*="crud-"] {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+a[href*="crud-"]:hover {
+  color: var(--color-primario);
+}
+
+#btn-admin {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .tarjetas-inicio {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jhordyn Marco Cordova Rivera">
+  <meta name="description" content="Administración y CRUD de servicios de EventoPlus">
+  <title>CRUD Servicios | EventoPlus</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    h2::before {
+      content: "◆ ";
+      color: var(--color-primario);
+    }
+
+    h1 + p {
+      margin-top: 0.35rem;
+    }
+
+    h1 ~ p {
+      line-height: 1.5;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--color-primario);
+    }
+
+    #contenedor-tabla {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      border: 1px solid var(--color-borde);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--color-fondo);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #faf8f5;
+    }
+
+    tbody tr:hover {
+      background-color: #f3ede4;
+    }
+  </style>
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="container sitio-header__contenido">
+      <a class="sitio-logo" href="../index.html">EventoPlus</a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="cotizador.html">Cotizador</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 2rem;">
+    <section class="panel">
+      <h1>Gestión de Servicios</h1>
+      <p class="texto-secundario">Registra, edita y elimina los servicios ofrecidos en el catálogo de EventoPlus.</p>
+
+      <form id="formulario" novalidate>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="nombre">Nombre del servicio</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. Salón Imperial">
+            <small class="mensaje-error" id="error-nombre"></small>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria">
+              <option value="">Selecciona una categoría</option>
+              <option value="salón">Salón</option>
+              <option value="mantelería">Mantelería</option>
+              <option value="música">Música</option>
+              <option value="animación">Animación</option>
+              <option value="decoración">Decoración</option>
+            </select>
+            <small class="mensaje-error" id="error-categoria"></small>
+          </div>
+
+          <div class="campo">
+            <label for="precio">Precio referencial (USD)</label>
+            <input id="precio" name="precio" type="number" placeholder="Ej. 250">
+            <small class="mensaje-error" id="error-precio"></small>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de registro</label>
+            <input id="fecha" name="fecha" type="date">
+            <small class="mensaje-error" id="error-fecha"></small>
+          </div>
+
+          <fieldset class="campo" style="border: none; padding: 0;">
+            <legend>Disponibilidad</legend>
+            <div class="opciones">
+              <label><input type="radio" name="disponibilidad" value="Disponible"> Disponible</label>
+              <label><input type="radio" name="disponibilidad" value="No disponible"> No disponible</label>
+            </div>
+            <small class="mensaje-error" id="error-disponibilidad"></small>
+          </fieldset>
+
+          <fieldset class="campo" style="border: none; padding: 0;">
+            <legend>Incluye</legend>
+            <div class="opciones">
+              <label><input type="checkbox" name="incluye" value="Montaje"> Montaje</label>
+              <label><input type="checkbox" name="incluye" value="Personal"> Personal</label>
+              <label><input type="checkbox" name="incluye" value="Transporte"> Transporte</label>
+            </div>
+            <small class="mensaje-error" id="error-incluye"></small>
+          </fieldset>
+
+          <div class="campo campo-completo">
+            <label for="descripcion">Descripción del servicio</label>
+            <textarea id="descripcion" name="descripcion" placeholder="Describe brevemente qué incluye el servicio"></textarea>
+            <small class="mensaje-error" id="error-descripcion"></small>
+          </div>
+        </div>
+
+        <div class="form-acciones">
+          <button class="boton boton-principal" id="btn-guardar" type="submit">Guardar servicio</button>
+          <button class="boton boton-secundario" id="btn-limpiar" type="button">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="seccion-lista" style="margin-top: 1.5rem;">
+      <h2>Lista de Servicios</h2>
+      <div id="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Disponibilidad</th>
+              <th>Incluye</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-datos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-footer" id="contacto">
+    <div class="container">
+      <div class="footer-contenido">
+        <div class="footer-info">
+          <h3>EventoPlus - Grupo 6</h3>
+          <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+          <p>Estudiante: Jhordyn Marco Cordova Rivera</p>
+        </div>
+        <div class="footer-enlaces">
+          <a href="../index.html">Inicio</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2025 EventoPlus. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/crud-servicios.js"></script>
+</body>
+</html>

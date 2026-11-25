@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="Grupo 6 - DAW">
+  <meta name="author" content="Jhordyn Marco Cordova Rivera">
   <meta name="description" content="Catálogo de servicios y cotizaciones para empresas de eventos">
   <title>EventoPlus | Catálogo de Eventos</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/index.css">
-  <style></style>
+  <style>
+    h2 + p {
+      margin-top: 0.4rem;
+    }
+  </style>
 </head>
 <body>
   <header class="sitio-header">
@@ -26,6 +30,56 @@
   </header>
 
   <main class="container" style="padding-block: 2rem;">
+    <section class="panel portada" id="portada">
+      <h1>Organiza tu evento ideal con EventoPlus</h1>
+      <p class="texto-secundario">Encuentra salones, decoración, música, mantelería y animación en un solo lugar. Calcula tu presupuesto en segundos.</p>
+      <a class="boton boton-principal" href="pages/cotizador.html" style="margin-top: 1rem;">Ir al cotizador</a>
+    </section>
+
+    <section class="bloque-inicio">
+      <h2>Explora nuestro sitio</h2>
+      <p>Conoce cada sección que preparamos para ayudarte a planificar tu celebración.</p>
+      <div class="tarjetas-inicio">
+        <article class="panel tarjeta">
+          <h3>Nosotros</h3>
+          <p>Conoce nuestra historia, misión, visión y al equipo detrás de cada evento.</p>
+          <a class="boton boton-secundario" href="pages/nosotros.html">Ver nosotros</a>
+        </article>
+        <article class="panel tarjeta">
+          <h3>Servicios</h3>
+          <p>Explora el catálogo completo de salones, música, decoración y más.</p>
+          <a class="boton boton-secundario" href="pages/servicios.html">Ver servicios</a>
+        </article>
+        <article class="panel tarjeta">
+          <h3>Galería</h3>
+          <p>Mira fotos de eventos reales organizados con nuestros paquetes.</p>
+          <a class="boton boton-secundario" href="pages/galeria.html">Ver galería</a>
+        </article>
+        <article class="panel tarjeta">
+          <h3>Cotizador</h3>
+          <p>Calcula un presupuesto referencial según invitados y servicios.</p>
+          <a class="boton boton-secundario" href="pages/cotizador.html">Cotizar ahora</a>
+        </article>
+        <article class="panel tarjeta">
+          <h3>Contacto</h3>
+          <p>Revisa nuestra ubicación, horarios y preguntas frecuentes.</p>
+          <a class="boton boton-secundario" href="pages/contacto.html">Contáctanos</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel bloque-inicio" id="administracion">
+      <h2>Administración</h2>
+      <p>Accede a los módulos CRUD para gestionar la información del sistema.</p>
+      <button class="boton boton-principal" id="btn-admin" type="button">Mostrar/Ocultar administración</button>
+      <ul class="lista-crud" id="lista-crud">
+        <li><a href="pages/crud-servicios.html">CRUD Servicios</a></li>
+        <li><a href="pages/crud-clientes.html">CRUD Clientes</a></li>
+        <li><a href="pages/crud-pedidos.html">CRUD Pedidos</a></li>
+        <li><a href="pages/crud-reservas.html">CRUD Reservas</a></li>
+        <li><a href="pages/crud-personal.html">CRUD Personal</a></li>
+      </ul>
+    </section>
   </main>
 
   <footer class="sitio-footer" id="contacto">
@@ -34,11 +88,12 @@
         <div class="footer-info">
           <h3>EventoPlus - Grupo 6</h3>
           <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+          <p>Estudiante: Jhordyn Marco Cordova Rivera</p>
         </div>
         <div class="footer-enlaces">
-          <a href="../index.html">Inicio</a>
-          <a href="#cotizador">Cotizador</a>
-          <a href="#contacto">Contacto</a>
+          <a href="index.html">Inicio</a>
+          <a href="pages/cotizador.html">Cotizador</a>
+          <a href="pages/contacto.html">Contacto</a>
         </div>
       </div>
       <div class="footer-copy">
@@ -46,5 +101,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="js/index.js"></script>
 </body>
 </html>

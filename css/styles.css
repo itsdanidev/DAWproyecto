@@ -21,6 +21,7 @@
 
 * {
   margin: 0;
+  scroll-margin-top: 1rem;
 }
 
 body {
@@ -136,7 +137,8 @@ h3 {
 }
 
 .campo input:not([type="radio"]):not([type="checkbox"]),
-.campo select {
+.campo select,
+.campo textarea {
   width: 100%;
   min-height: 40px;
   padding: 0.5rem 0.75rem;
@@ -147,8 +149,13 @@ h3 {
   background-color: var(--color-fondo);
 }
 
+.campo textarea {
+  min-height: 80px;
+}
+
 .campo input:focus-visible,
 .campo select:focus-visible,
+.campo textarea:focus-visible,
 .boton:focus-visible {
   outline: 2px solid var(--color-primario);
   outline-offset: 1px;
@@ -191,6 +198,45 @@ input[type="checkbox"] {
   border: 1px solid var(--color-borde);
   border-radius: 8px;
   padding: 1.5rem;
+}
+
+.tarjeta p {
+  font-size: 0.875rem;
+  color: var(--color-secundario);
+}
+
+.texto-secundario {
+  color: var(--color-secundario);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: none;
+  padding: 0;
+}
+
+.form-grid > .campo {
+  min-width: 0;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.form-acciones {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .boton {
@@ -309,5 +355,13 @@ input[type="checkbox"] {
 
   .footer-contenido {
     flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
   }
 }
