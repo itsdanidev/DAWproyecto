@@ -1,1 +1,49 @@
 
+.texto-secundario { color: var(--color-secundario); margin-top: 0.5rem; }
+
+.contacto-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.campo-completo { grid-column: 1 / -1; }
+
+.campo textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  background-color: var(--color-fondo);
+  resize: vertical;
+}
+
+aside h2 { margin-bottom: 0.75rem; }
+aside p { margin-top: 0.5rem; }
+
+.notificacion {
+  display: none;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  color: var(--color-exito);
+  border: 1px solid var(--color-exito);
+  border-radius: 8px;
+}
+
+.pregunta {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem 0;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--color-borde);
+  cursor: pointer;
+}
+.pregunta:hover { color: var(--color-primario); }
+.respuesta { padding-top: 0.5rem; color: var(--color-secundario); }
+
+@media (max-width: 768px) {
+  .contacto-grid, .form-grid { grid-template-columns: 1fr; }
+}

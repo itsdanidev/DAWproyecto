@@ -8,7 +8,6 @@
   <title>Contacto | EventoPlus</title>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/contacto.css">
-  <style></style>
 </head>
 <body>
   <header class="sitio-header">
@@ -26,6 +25,100 @@
   </header>
 
   <main class="container" style="padding-block: 2rem;">
+    <section>
+      <h1>Contáctanos</h1>
+      <p class="texto-secundario">Cuéntanos sobre tu evento y te respondemos en menos de 2 horas hábiles.</p>
+    </section>
+
+    <div class="contacto-grid">
+      <section class="panel">
+        <p class="notificacion" id="notificacion">Mensaje enviado con éxito. Te contactaremos en menos de 2 horas hábiles.</p>
+
+        <form id="formulario" novalidate>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre">
+              <small class="mensaje-error" id="error-nombre"></small>
+            </div>
+            <div class="campo">
+              <label for="correo">Correo</label>
+              <input type="text" id="correo">
+              <small class="mensaje-error" id="error-correo"></small>
+            </div>
+            <div class="campo">
+              <label for="tel">Teléfono</label>
+              <input type="text" id="tel" placeholder="0991234567">
+              <small class="mensaje-error" id="error-tel"></small>
+            </div>
+            <div class="campo">
+              <label for="tipo-evento">Tipo de evento</label>
+              <select id="tipo-evento">
+                <option value="">Selecciona</option>
+                <option>Boda</option>
+                <option>Corporativo</option>
+                <option>Social</option>
+                <option>Infantil</option>
+              </select>
+              <small class="mensaje-error" id="error-tipo-evento"></small>
+            </div>
+            <div class="campo">
+              <label for="ciudad">Ciudad</label>
+              <select id="ciudad">
+                <option value="">Selecciona</option>
+                <option>Guayaquil</option>
+                <option>Samborondón</option>
+                <option>Daule</option>
+              </select>
+              <small class="mensaje-error" id="error-ciudad"></small>
+            </div>
+            <div class="campo">
+              <label>Medio de contacto preferido</label>
+              <div class="opciones">
+                <label><input type="radio" name="medio" value="whatsapp"> WhatsApp</label>
+                <label><input type="radio" name="medio" value="correo"> Correo</label>
+                <label><input type="radio" name="medio" value="llamada"> Llamada</label>
+              </div>
+              <small class="mensaje-error" id="error-medio"></small>
+            </div>
+            <div class="campo campo-completo">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje"></textarea>
+              <small class="mensaje-error" id="error-mensaje"></small>
+            </div>
+          </div>
+          <button type="submit" class="boton boton-principal" style="margin-top: 1.5rem;">Enviar mensaje</button>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h2>Atención al cliente</h2>
+        <p>Dirección: Av. Principal 123, Guayaquil</p>
+        <p>Teléfono: 0991234567</p>
+        <p>Correo: contacto@eventoplus.com</p>
+        <p>Horario: <time>Lunes a viernes, 09:00 a 18:00</time></p>
+      </aside>
+    </div>
+
+    <section class="panel" style="margin-top: 1.5rem;">
+      <h2>Preguntas frecuentes</h2>
+      <article>
+        <button type="button" class="pregunta">¿Con cuánta anticipación debo reservar?</button>
+        <p class="respuesta">Recomendamos reservar con al menos 30 días de anticipación.</p>
+      </article>
+      <article>
+        <button type="button" class="pregunta">¿Puedo modificar mi evento después de reservar?</button>
+        <p class="respuesta">Sí, hasta 7 días antes de la fecha del evento.</p>
+      </article>
+      <article>
+        <button type="button" class="pregunta">¿Qué formas de pago aceptan?</button>
+        <p class="respuesta">Efectivo, transferencia y tarjeta.</p>
+      </article>
+      <article>
+        <button type="button" class="pregunta">¿Atienden fuera de Guayaquil?</button>
+        <p class="respuesta">Sí, en Samborondón y Daule. Otras ciudades se consultan por WhatsApp.</p>
+      </article>
+    </section>
   </main>
 
   <footer class="sitio-footer" id="contacto">
