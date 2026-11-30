@@ -10,43 +10,9 @@
   align-items: start;
 }
 
-.texto-secundario {
-  color: var(--color-secundario);
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
-  margin-bottom: 1.5rem;
-}
-
 #formulario-cotizador {
   display: block;
   width: 100%;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  border: none;
-  padding: 0;
-}
-
-.form-grid > .campo {
-  min-width: 0;
-}
-
-.campo-completo {
-  grid-column: 1 / -1;
-  border: none;
-  padding: 0;
-  margin: 0;
-}
-
-.form-acciones {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  flex-wrap: wrap;
 }
 
 .mensaje-formulario {
@@ -141,14 +107,6 @@
 @media (max-width: 768px) {
   .cotizador-layout {
     grid-template-columns: 1fr;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .campo-completo {
-    grid-column: auto;
   }
 
   .resultado-panel {

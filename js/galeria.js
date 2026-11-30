@@ -11,7 +11,6 @@ const fotos = [
   { titulo: "Baby shower", tipo: "Social", emoji: "🧸", color: "#f1e7f8", descripcion: "Decoración suave en tonos pastel y mantelería especial." }
 ];
 
-// Elementos del DOM
 const grid = document.getElementById("galeria-grid");
 const mensajeVacio = document.getElementById("galeria-vacia");
 const filtros = document.getElementById("filtros");
@@ -22,7 +21,6 @@ const carruselTitulo = document.getElementById("carrusel-titulo");
 const carruselDescripcion = document.getElementById("carrusel-descripcion");
 const carruselContador = document.getElementById("carrusel-contador");
 const carruselPuntos = document.getElementById("carrusel-puntos");
-const carrusel = document.getElementById("carrusel");
 
 const visor = document.getElementById("visor");
 const visorImagen = document.getElementById("visor-imagen");
@@ -31,12 +29,10 @@ const visorDescripcion = document.getElementById("visor-descripcion");
 const visorContador = document.getElementById("visor-contador");
 
 let filtroActual = "todos";
-let visibles = fotos.slice(); 
+let visibles = fotos.slice();
 let indiceCarrusel = 0;
 let indiceVisor = 0;
-let temporizador = null;
 
-// ---------- Carrusel ----------
 function mostrarSlide(i) {
   if (i < 0) i = fotos.length - 1;
   if (i >= fotos.length) i = 0;
@@ -68,20 +64,6 @@ function crearPuntos() {
   }
 }
 
-function iniciarAutoplay() {
-  detenerAutoplay();
-  temporizador = setInterval(function () {
-    mostrarSlide(indiceCarrusel + 1);
-  }, 4000);
-}
-
-function detenerAutoplay() {
-  if (temporizador !== null) {
-    clearInterval(temporizador);
-    temporizador = null;
-  }
-}
-
 document.getElementById("carrusel-anterior").addEventListener("click", function () {
   mostrarSlide(indiceCarrusel - 1);
 });
@@ -89,9 +71,6 @@ document.getElementById("carrusel-anterior").addEventListener("click", function 
 document.getElementById("carrusel-siguiente").addEventListener("click", function () {
   mostrarSlide(indiceCarrusel + 1);
 });
-
-carrusel.addEventListener("mouseenter", detenerAutoplay);
-carrusel.addEventListener("mouseleave", iniciarAutoplay);
 
 
 function mostrarGaleria() {
@@ -122,18 +101,16 @@ function mostrarGaleria() {
   mensajeVacio.style.display = visibles.length === 0 ? "block" : "none";
 }
 
-filtros.addEventListener("click", function (evento) {
-  const boton = evento.target.closest("button");
-  if (!boton) return;
-
-  filtroActual = boton.dataset.filtro;
-  const botones = filtros.querySelectorAll("button");
-  for (let i = 0; i < botones.length; i++) {
-    const activo = botones[i] === boton;
-    botones[i].className = activo ? "boton boton-principal" : "boton boton-secundario";
-  }
-  mostrarGaleria();
-});
+const botonesFiltro = filtros.querySelectorAll("button");
+for (let i = 0; i < botonesFiltro.length; i++) {
+  botonesFiltro[i].addEventListener("click", function () {
+    filtroActual = this.dataset.filtro;
+    for (let j = 0; j < botonesFiltro.length; j++) {
+      botonesFiltro[j].className = botonesFiltro[j] === this ? "boton boton-principal" : "boton boton-secundario";
+    }
+    mostrarGaleria();
+  });
+}
 
 
 function mostrarEnVisor(i) {
@@ -153,13 +130,10 @@ function mostrarEnVisor(i) {
 function abrirVisor(i) {
   mostrarEnVisor(i);
   visor.style.display = "flex";
-  detenerAutoplay();
-  document.getElementById("visor-cerrar").focus();
 }
 
 function cerrarVisor() {
   visor.style.display = "none";
-  iniciarAutoplay();
 }
 
 document.getElementById("visor-cerrar").addEventListener("click", cerrarVisor);
@@ -170,21 +144,6 @@ document.getElementById("visor-siguiente").addEventListener("click", function ()
   mostrarEnVisor(indiceVisor + 1);
 });
 
-
-visor.addEventListener("click", function (evento) {
-  if (evento.target === visor) cerrarVisor();
-});
-
-
-document.addEventListener("keydown", function (evento) {
-  if (visor.style.display === "none") return;
-  if (evento.key === "Escape") cerrarVisor();
-  if (evento.key === "ArrowLeft") mostrarEnVisor(indiceVisor - 1);
-  if (evento.key === "ArrowRight") mostrarEnVisor(indiceVisor + 1);
-});
-
-
 crearPuntos();
 mostrarSlide(0);
-iniciarAutoplay();
 mostrarGaleria();

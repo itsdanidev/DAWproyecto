@@ -13,15 +13,6 @@ const preciosServicios = { "Decoración": 120, "Música": 180, "Animación": 150
 let lista = JSON.parse(localStorage.getItem("pedidos")) || [];
 let editando = -1;
 
-
-function escapar(texto) {
-  return String(texto)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function error(id, mensaje) {
   document.getElementById("error-" + id).textContent = mensaje;
   const campo = document.getElementById(id);
@@ -115,15 +106,15 @@ function mostrarTabla() {
 
     filas += `<tr>
       <td>${i + 1}</td>
-      <td>${escapar(p.cliente)}</td>
-      <td>${escapar(p.telefono)}</td>
-      <td>${escapar(p.tipo)}</td>
-      <td>${escapar(p.fecha)}</td>
+      <td>${p.cliente}</td>
+      <td>${p.telefono}</td>
+      <td>${p.tipo}</td>
+      <td>${p.fecha}</td>
       <td>${p.invitados}</td>
-      <td>${escapar(p.horario)}</td>
-      <td>${escapar(p.servicios.join(", "))}</td>
+      <td>${p.horario}</td>
+      <td>${p.servicios.join(", ")}</td>
       <td>$${p.total.toFixed(2)}</td>
-      <td><span class="estado estado-${escapar(p.estado.toLowerCase())}">${escapar(p.estado)}</span></td>
+      <td><span class="estado estado-${p.estado.toLowerCase()}">${p.estado}</span></td>
       <td>
         <button class="boton boton-secundario" type="button" onclick="editar(${i})">Editar</button>
         <button class="boton boton-secundario" type="button" onclick="eliminar(${i})">Eliminar</button>
@@ -170,7 +161,6 @@ function editar(i) {
 
   editando = i;
   btnGuardar.textContent = "Actualizar pedido";
-  formulario.scrollIntoView();
 }
 
 function eliminar(i) {
@@ -182,7 +172,6 @@ function eliminar(i) {
   }
 }
 
-// ---------- Eventos ----------
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
   if (!validar()) {
@@ -217,12 +206,5 @@ formulario.addEventListener("submit", function (evento) {
 });
 
 btnLimpiar.addEventListener("click", limpiarFormulario);
-
-
-formulario.telefono.addEventListener("keydown", function (evento) {
-  if (evento.key.length === 1 && !/[0-9]/.test(evento.key) && !evento.ctrlKey && !evento.metaKey) {
-    evento.preventDefault();
-  }
-});
 
 mostrarTabla();

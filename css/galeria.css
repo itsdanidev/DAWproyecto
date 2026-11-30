@@ -140,7 +140,6 @@
   color: var(--color-secundario);
 }
 
-/* Visor (ventana ampliada) */
 .visor {
   position: fixed;
   inset: 0;

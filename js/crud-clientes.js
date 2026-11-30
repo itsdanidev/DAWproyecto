@@ -89,6 +89,9 @@ function mostrarTabla() {
       </td>
     </tr>`;
   }
+  if (lista.length === 0) {
+    filas = `<tr><td colspan="9">No hay clientes registrados.</td></tr>`;
+  }
   tabla.innerHTML = filas;
 }
 

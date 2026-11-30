@@ -49,12 +49,6 @@ formulario.addEventListener("submit", function (evento) {
   }
 });
 
-telefono.addEventListener("keydown", function (evento) {
-  if (evento.key.length === 1 && !/[0-9]/.test(evento.key) && !evento.ctrlKey && !evento.metaKey) {
-    evento.preventDefault();
-  }
-});
-
 const preguntas = document.querySelectorAll(".pregunta");
 for (let i = 0; i < preguntas.length; i++) {
   const respuesta = preguntas[i].nextElementSibling;

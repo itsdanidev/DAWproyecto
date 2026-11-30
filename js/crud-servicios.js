@@ -1,4 +1,3 @@
-//usando el metodo getElementById
 const formulario = document.getElementById("formulario");
 const nombre = document.getElementById("nombre");
 const categoria = document.getElementById("categoria");
@@ -33,7 +32,6 @@ function limpiarErrores() {
 function validar() {
   limpiarErrores();
   let valido = true;
-  //usando una expresion regular
   const regexNombre = /^[a-zA-ZÁÉÍÓÚáéíóúÑñ\s]{3,}$/;
   const hoy = new Date().toISOString().split("T")[0];
 
@@ -94,6 +92,10 @@ function mostrarTabla() {
     </tr>`;
   }
 
+  if (lista.length === 0) {
+    filas = `<tr><td colspan="7">No hay servicios registrados.</td></tr>`;
+  }
+
   tabla.innerHTML = filas;
 }
 
@@ -125,7 +127,6 @@ function editar(i) {
 }
 
 function eliminar(i) {
-  //usando confirm
   if (confirm("¿Seguro que deseas eliminar este servicio?")) {
     lista.splice(i, 1);
     localStorage.setItem("servicios", JSON.stringify(lista));

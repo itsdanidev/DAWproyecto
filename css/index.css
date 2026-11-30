@@ -7,11 +7,6 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
-h2::before {
-  content: "◆ ";
-  color: var(--color-primario);
-}
-
 .bloque-inicio {
   margin-bottom: 2rem;
 }

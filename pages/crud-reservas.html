@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abel Daniel Moreira Moreno">
+  <meta name="description" content="Administración y CRUD de reservas de EventoPlus">
+  <title>CRUD Reservas | EventoPlus</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    h1 + p {
+      margin-top: 0.35rem;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    #contenedor-tabla {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      border: 1px solid var(--color-borde);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background-color: var(--color-fondo);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #faf8f5;
+    }
+
+    tbody tr:hover {
+      background-color: #f3ede4;
+    }
+
+    td .boton {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="container sitio-header__contenido">
+      <a class="sitio-logo" href="../index.html">EventoPlus</a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="cotizador.html">Cotizador</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 2rem;">
+    <section class="panel" aria-labelledby="titulo-reservas">
+      <h1 id="titulo-reservas">Gestión de Reservas</h1>
+      <p class="texto-secundario">Registra, edita y elimina las reservas de eventos y salones.</p>
+
+      <form id="formulario" novalidate>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="cliente">Nombre del cliente</label>
+            <input id="cliente" name="cliente" type="text" placeholder="Ej. Ana Torres">
+            <small class="mensaje-error" id="error-cliente"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="text" placeholder="0991234567">
+            <small class="mensaje-error" id="error-telefono"></small>
+          </div>
+
+          <div class="campo">
+            <label for="evento">Tipo de evento</label>
+            <select id="evento" name="evento">
+              <option value="">Selecciona una opción</option>
+              <option value="Social">Social</option>
+              <option value="Corporativo">Corporativo</option>
+              <option value="Boda">Boda</option>
+              <option value="Infantil">Infantil</option>
+            </select>
+            <small class="mensaje-error" id="error-evento"></small>
+          </div>
+
+          <div class="campo">
+            <label for="salon">Salón</label>
+            <select id="salon" name="salon">
+              <option value="">Selecciona un salón</option>
+              <option value="Salón Imperial">Salón Imperial</option>
+              <option value="Terraza Jardín">Terraza Jardín</option>
+              <option value="Salón Clásico">Salón Clásico</option>
+            </select>
+            <small class="mensaje-error" id="error-salon"></small>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de reserva</label>
+            <input id="fecha" name="fecha" type="date">
+            <small class="mensaje-error" id="error-fecha"></small>
+          </div>
+
+          <div class="campo">
+            <label for="invitados">Cantidad de invitados</label>
+            <input id="invitados" name="invitados" type="number" placeholder="Entre 1 y 1000">
+            <small class="mensaje-error" id="error-invitados"></small>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Horario</legend>
+            <div class="opciones">
+              <label><input type="radio" name="horario" value="Día"> Día</label>
+              <label><input type="radio" name="horario" value="Noche"> Noche</label>
+            </div>
+            <small class="mensaje-error" id="error-horario"></small>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend>Servicios incluidos</legend>
+            <div class="opciones">
+              <label><input type="checkbox" name="servicios" value="Decoración"> Decoración</label>
+              <label><input type="checkbox" name="servicios" value="Música"> Música</label>
+              <label><input type="checkbox" name="servicios" value="Animación"> Animación</label>
+              <label><input type="checkbox" name="servicios" value="Mantelería"> Mantelería</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-acciones">
+          <button class="boton boton-principal" id="btn-guardar" type="submit">Guardar reserva</button>
+          <button class="boton boton-secundario" id="btn-limpiar" type="button">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" style="margin-top: 1.5rem;" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Lista de Reservas</h2>
+      <div id="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Evento</th>
+              <th>Salón</th>
+              <th>Fecha</th>
+              <th>Invitados</th>
+              <th>Horario</th>
+              <th>Servicios</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-datos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-footer" id="contacto">
+    <div class="container">
+      <div class="footer-contenido">
+        <div class="footer-info">
+          <h3>EventoPlus - Grupo 6</h3>
+          <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+          <p>Estudiante: Abel Daniel Moreira Moreno</p>
+        </div>
+        <div class="footer-enlaces">
+          <a href="../index.html">Inicio</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2025 EventoPlus. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/crud-reservas.js"></script>
+</body>
+</html>

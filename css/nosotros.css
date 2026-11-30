@@ -6,11 +6,6 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
-h2::before {
-  content: "◆ ";
-  color: var(--color-primario);
-}
-
 .mision-vision {
   display: grid;
   grid-template-columns: 1fr 1fr;
