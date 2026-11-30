@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abrahan Emanuel Rivera Choez">
+  <meta name="description" content="Administración del personal de EventoPlus">
+  <title>CRUD Personal | EventoPlus</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    #contenedor-tabla {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--color-borde);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background-color: var(--color-fondo);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--color-fondo);
+    }
+
+    tbody tr:hover {
+      background-color: var(--color-error-fondo);
+    }
+
+    td .boton {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="container sitio-header__contenido">
+      <a class="sitio-logo" href="../index.html">EventoPlus</a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="cotizador.html">Cotizador</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 2rem;">
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <h1 id="titulo-formulario">Administración de personal</h1>
+      <p class="texto-secundario">Registra, edita y elimina al personal que trabaja en los eventos.</p>
+
+      <form id="formulario" novalidate>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. María Pérez">
+            <small class="mensaje-error" id="error-nombre"></small>
+          </div>
+
+          <div class="campo">
+            <label for="cedula">Cédula</label>
+            <input id="cedula" name="cedula" type="text" placeholder="10 dígitos">
+            <small class="mensaje-error" id="error-cedula"></small>
+          </div>
+
+          <div class="campo">
+            <label for="cargo">Cargo</label>
+            <select id="cargo" name="cargo">
+              <option value="">Selecciona un cargo</option>
+              <option value="Coordinador">Coordinador</option>
+              <option value="DJ">DJ</option>
+              <option value="Decorador">Decorador</option>
+              <option value="Animador">Animador</option>
+              <option value="Mesero">Mesero</option>
+            </select>
+            <small class="mensaje-error" id="error-cargo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="text" placeholder="nombre@correo.com">
+            <small class="mensaje-error" id="error-correo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="text" placeholder="0987654321">
+            <small class="mensaje-error" id="error-telefono"></small>
+          </div>
+
+          <div class="campo">
+            <label for="tarifa">Tarifa por evento (USD)</label>
+            <input id="tarifa" name="tarifa" type="number" placeholder="Entre 10 y 500">
+            <small class="mensaje-error" id="error-tarifa"></small>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de ingreso</label>
+            <input id="fecha" name="fecha" type="date">
+            <small class="mensaje-error" id="error-fecha"></small>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Turno</legend>
+            <div class="opciones">
+              <label><input type="radio" name="turno" value="Día"> Día</label>
+              <label><input type="radio" name="turno" value="Noche"> Noche</label>
+              <label><input type="radio" name="turno" value="Ambos"> Ambos</label>
+            </div>
+            <small class="mensaje-error" id="error-turno"></small>
+          </fieldset>
+
+          <div class="campo campo-completo">
+            <div class="opciones">
+              <label><input type="checkbox" id="fines" name="fines"> Disponible fines de semana</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-acciones">
+          <button class="boton boton-principal" type="submit" id="boton-guardar">Guardar</button>
+          <button class="boton boton-secundario" type="button" onclick="limpiarFormulario()">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" style="margin-top: 1.5rem;" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Lista de personal</h2>
+      <p class="texto-secundario">Personal registrado (se guarda en el navegador).</p>
+
+      <div id="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Cédula</th>
+              <th>Cargo</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Tarifa</th>
+              <th>Ingreso</th>
+              <th>Turno</th>
+              <th>Fines de semana</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-datos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-footer" id="contacto">
+    <div class="container">
+      <div class="footer-contenido">
+        <div class="footer-info">
+          <h3>EventoPlus - Grupo 6</h3>
+          <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+          <p>Estudiante: Abrahan Emanuel Rivera Choez</p>
+        </div>
+        <div class="footer-enlaces">
+          <a href="../index.html">Inicio</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2025 EventoPlus. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/crud-personal.js"></script>
+</body>
+</html>
