@@ -8,7 +8,16 @@
   <title>Galería | EventoPlus</title>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/galeria.css">
-  <style></style>
+  <style>
+    h2 + p {
+      margin-top: 0.4rem;
+    }
+
+    h2::before {
+      content: "◆ ";
+      color: var(--color-primario);
+    }
+  </style>
 </head>
 <body>
   <header class="sitio-header">
@@ -26,7 +35,63 @@
   </header>
 
   <main class="container" style="padding-block: 2rem;">
+    <section class="panel" id="presentacion">
+      <h1>Galería de Eventos</h1>
+      <p class="texto-secundario">Mira algunos de los eventos que hemos organizado. Usa el carrusel, filtra por tipo de evento o haz clic en una foto para verla en grande.</p>
+    </section>
+
+    <section class="panel" id="seccion-carrusel" aria-labelledby="titulo-carrusel" style="margin-top: 1.5rem;">
+      <h2 id="titulo-carrusel">Eventos destacados</h2>
+      <p>El carrusel avanza solo cada pocos segundos. Se detiene cuando pasas el mouse por encima.</p>
+
+      <div class="carrusel" id="carrusel">
+        <button class="boton boton-secundario carrusel-flecha" id="carrusel-anterior" type="button" aria-label="Foto anterior">&#8249;</button>
+
+        <figure class="carrusel-slide" id="carrusel-slide">
+          <span class="carrusel-emoji" id="carrusel-emoji"></span>
+          <figcaption>
+            <h3 id="carrusel-titulo"></h3>
+            <p id="carrusel-descripcion"></p>
+            <small id="carrusel-contador"></small>
+          </figcaption>
+        </figure>
+
+        <button class="boton boton-secundario carrusel-flecha" id="carrusel-siguiente" type="button" aria-label="Foto siguiente">&#8250;</button>
+      </div>
+
+      <div class="carrusel-puntos" id="carrusel-puntos"></div>
+    </section>
+
+    <section class="panel" id="seccion-galeria" aria-labelledby="titulo-galeria" style="margin-top: 1.5rem;">
+      <h2 id="titulo-galeria">Todos los eventos</h2>
+      <p>Filtra la galería según el tipo de evento.</p>
+
+      <div class="filtros" id="filtros">
+        <button class="boton boton-principal" type="button" data-filtro="todos">Todos</button>
+        <button class="boton boton-secundario" type="button" data-filtro="Boda">Bodas</button>
+        <button class="boton boton-secundario" type="button" data-filtro="Corporativo">Corporativos</button>
+        <button class="boton boton-secundario" type="button" data-filtro="Social">Sociales</button>
+        <button class="boton boton-secundario" type="button" data-filtro="Infantil">Infantiles</button>
+      </div>
+
+      <div class="galeria-grid" id="galeria-grid"></div>
+      <p class="texto-secundario" id="galeria-vacia" style="display: none;">No hay fotos para este filtro.</p>
+    </section>
   </main>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos" style="display: none;">
+    <div class="visor-caja">
+      <button class="boton boton-secundario visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar visor">&times;</button>
+      <div class="visor-imagen" id="visor-imagen"></div>
+      <h3 id="visor-titulo"></h3>
+      <p id="visor-descripcion"></p>
+      <small id="visor-contador"></small>
+      <div class="visor-controles">
+        <button class="boton boton-secundario" id="visor-anterior" type="button">&#8249; Anterior</button>
+        <button class="boton boton-secundario" id="visor-siguiente" type="button">Siguiente &#8250;</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="sitio-footer" id="contacto">
     <div class="container">
@@ -38,8 +103,8 @@
         </div>
         <div class="footer-enlaces">
           <a href="../index.html">Inicio</a>
-          <a href="#cotizador">Cotizador</a>
-          <a href="#contacto">Contacto</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
         </div>
       </div>
       <div class="footer-copy">

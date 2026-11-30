@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Miguel Moises Moreira Moran">
+  <meta name="description" content="Gestión de pedidos de EventoPlus">
+  <title>CRUD Pedidos | EventoPlus</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    h2::before {
+      content: "◆ ";
+      color: var(--color-primario);
+    }
+
+    #contenedor-tabla {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--color-borde);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background-color: var(--color-fondo);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #faf8f5;
+    }
+
+    tbody tr:hover {
+      background-color: #f3ede4;
+    }
+
+    td .boton {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .estado {
+      display: inline-block;
+      padding: 0.1rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background-color: var(--color-fondo);
+      border: 1px solid var(--color-borde);
+    }
+
+    .estado-confirmado,
+    .estado-entregado {
+      color: var(--color-exito);
+      border-color: var(--color-exito);
+    }
+
+    .estado-cancelado {
+      color: var(--color-error);
+      border-color: var(--color-error);
+      background-color: var(--color-error-fondo);
+    }
+
+    .resumen-total {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: var(--color-secundario);
+    }
+  </style>
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="container sitio-header__contenido">
+      <a class="sitio-logo" href="../index.html">EventoPlus</a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="cotizador.html">Cotizador</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 2rem;">
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <h1 id="titulo-formulario">Gestión de Pedidos</h1>
+      <p class="texto-secundario">Registra, edita y elimina los pedidos de eventos. El total se calcula con las mismas tarifas del cotizador.</p>
+
+      <form id="formulario" novalidate>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="cliente">Nombre del cliente</label>
+            <input id="cliente" name="cliente" type="text" placeholder="Ej. María Pérez">
+            <small class="mensaje-error" id="error-cliente"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="text" placeholder="0987654321">
+            <small class="mensaje-error" id="error-telefono"></small>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo de evento</label>
+            <select id="tipo" name="tipo">
+              <option value="">Selecciona un tipo</option>
+              <option value="Social">Social ($300)</option>
+              <option value="Corporativo">Corporativo ($450)</option>
+              <option value="Boda">Boda ($700)</option>
+              <option value="Infantil">Infantil ($250)</option>
+            </select>
+            <small class="mensaje-error" id="error-tipo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha del evento</label>
+            <input id="fecha" name="fecha" type="date">
+            <small class="mensaje-error" id="error-fecha"></small>
+          </div>
+
+          <div class="campo">
+            <label for="invitados">Cantidad de invitados ($12 c/u)</label>
+            <input id="invitados" name="invitados" type="number" placeholder="Entre 1 y 1000">
+            <small class="mensaje-error" id="error-invitados"></small>
+          </div>
+
+          <div class="campo">
+            <label for="estado">Estado del pedido</label>
+            <select id="estado" name="estado">
+              <option value="">Selecciona un estado</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Confirmado">Confirmado</option>
+              <option value="Entregado">Entregado</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+            <small class="mensaje-error" id="error-estado"></small>
+          </div>
+
+          <fieldset class="campo" style="border: none; padding: 0;">
+            <legend>Horario</legend>
+            <div class="opciones">
+              <label><input type="radio" name="horario" value="Día"> Día</label>
+              <label><input type="radio" name="horario" value="Noche"> Noche (+$50)</label>
+            </div>
+            <small class="mensaje-error" id="error-horario"></small>
+          </fieldset>
+
+          <fieldset class="campo" style="border: none; padding: 0;">
+            <legend>Servicios adicionales</legend>
+            <div class="opciones">
+              <label><input type="checkbox" name="servicios" value="Decoración"> Decoración ($120)</label>
+              <label><input type="checkbox" name="servicios" value="Música"> Música ($180)</label>
+              <label><input type="checkbox" name="servicios" value="Animación"> Animación ($150)</label>
+              <label><input type="checkbox" name="servicios" value="Mantelería"> Mantelería ($80)</label>
+            </div>
+            <small class="mensaje-error" id="error-servicios"></small>
+          </fieldset>
+
+          <div class="campo campo-completo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" placeholder="Detalles del pedido (mínimo 10 caracteres)"></textarea>
+            <small class="mensaje-error" id="error-observaciones"></small>
+          </div>
+        </div>
+
+        <div class="form-acciones">
+          <button class="boton boton-principal" type="submit" id="btn-guardar">Guardar pedido</button>
+          <button class="boton boton-secundario" type="button" id="btn-limpiar">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" style="margin-top: 1.5rem;" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Lista de pedidos</h2>
+      <p class="texto-secundario">Pedidos registrados (se guardan en el navegador).</p>
+
+      <div id="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Evento</th>
+              <th>Fecha</th>
+              <th>Invitados</th>
+              <th>Horario</th>
+              <th>Servicios</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-datos"></tbody>
+        </table>
+      </div>
+      <p class="resumen-total" id="resumen"></p>
+    </section>
+  </main>
+
+  <footer class="sitio-footer" id="contacto">
+    <div class="container">
+      <div class="footer-contenido">
+        <div class="footer-info">
+          <h3>EventoPlus - Grupo 6</h3>
+          <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+          <p>Estudiante: Miguel Moises Moreira Moran</p>
+        </div>
+        <div class="footer-enlaces">
+          <a href="../index.html">Inicio</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2025 EventoPlus. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/crud-pedidos.js"></script>
+</body>
+</html>
