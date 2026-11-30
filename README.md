@@ -86,14 +86,14 @@ DAWproyecto/
 ## Checklist
 
 ### Parte 1: Página Estática
-- [ ] `<meta name="author" content="Nombre Completo">` en el `<head>`.
-- [ ] 3 tipos de estilos: Hoja externa (`styles.css`), bloque `<style>` interno y atributo `style=""` en línea.
-- [ ] Maquetación con Flexbox o Grid (prohibido maquetar con `<table>`).
-- [ ] Al menos una función interactiva con JavaScript (DOM y eventos).
+- [x] `<meta name="author" content="Nombre Completo">` en el `<head>`.
+- [x] 3 tipos de estilos: Hoja externa (`styles.css`), bloque `<style>` interno y atributo `style=""` en línea.
+- [x] Maquetación con Flexbox o Grid (prohibido maquetar con `<table>`).
+- [x] Al menos una función interactiva con JavaScript (DOM y eventos).
 
 ### Parte 2: CRUD Simulado
-- [ ] Funciones: Crear, Leer (tabla o lista), Actualizar y Eliminar.
-- [ ] Datos guardados en `localStorage` o arrays en memoria.
-- [ ] Formulario con mínimo 6 campos y al menos 4 tipos de inputs (`text`, `radio`, `checkbox`, `select`, etc.).
-- [ ] Validaciones hechas 100% en JavaScript (no usar atributos HTML `required`, `pattern`).
-- [ ] Mensajes de error claros al usuario.
+- [x] Funciones: Crear, Leer (tabla o lista), Actualizar y Eliminar.
+- [x] Datos guardados en `localStorage` o arrays en memoria.
+- [x] Formulario con mínimo 6 campos y al menos 4 tipos de inputs (`text`, `radio`, `checkbox`, `select`, etc.).
+- [x] Validaciones hechas 100% en JavaScript (no usar atributos HTML `required`, `pattern`).
+- [x] Mensajes de error claros al usuario.
