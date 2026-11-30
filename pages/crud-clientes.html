@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Charlie Jose Lanche Jimenez">
+  <meta name="description" content="Administración y CRUD de clientes de EventoPlus">
+  <title>CRUD Clientes | EventoPlus</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    h1 + p {
+      margin-top: 0.35rem;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    #contenedor-tabla {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      border: 1px solid var(--color-borde);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--color-fondo);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #faf8f5;
+    }
+
+    tbody tr:hover {
+      background-color: #f3ede4;
+    }
+  </style>
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="container sitio-header__contenido">
+      <a class="sitio-logo" href="../index.html">EventoPlus</a>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="cotizador.html">Cotizador</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 2rem;">
+    <section class="panel">
+      <h1>Gestión de Clientes</h1>
+      <p class="texto-secundario">Registra, edita y elimina los clientes de EventoPlus.</p>
+
+      <form id="formulario" novalidate>
+        <div class="form-grid">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. María Pérez">
+            <small class="mensaje-error" id="error-nombre"></small>
+          </div>
+
+          <div class="campo">
+            <label for="cedula">Cédula</label>
+            <input id="cedula" name="cedula" type="text" placeholder="10 dígitos">
+            <small class="mensaje-error" id="error-cedula"></small>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="text" placeholder="correo@ejemplo.com">
+            <small class="mensaje-error" id="error-correo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="text" placeholder="0991234567">
+            <small class="mensaje-error" id="error-telefono"></small>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo de cliente</label>
+            <select id="tipo" name="tipo">
+              <option value="">Selecciona una opción</option>
+              <option value="Persona natural">Persona natural</option>
+              <option value="Empresa">Empresa</option>
+            </select>
+            <small class="mensaje-error" id="error-tipo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de registro</label>
+            <input id="fecha" name="fecha" type="date">
+            <small class="mensaje-error" id="error-fecha"></small>
+          </div>
+
+          <fieldset class="campo" style="border: none; padding: 0;">
+            <legend>Contacto preferido</legend>
+            <div class="opciones">
+              <label><input type="radio" name="contacto" value="WhatsApp"> WhatsApp</label>
+              <label><input type="radio" name="contacto" value="Correo"> Correo</label>
+              <label><input type="radio" name="contacto" value="Llamada"> Llamada</label>
+            </div>
+            <small class="mensaje-error" id="error-contacto"></small>
+          </fieldset>
+
+          <fieldset class="campo" style="border: none; padding: 0;">
+            <legend>Promociones</legend>
+            <div class="opciones">
+              <label><input type="checkbox" id="promociones" name="promociones"> Acepta recibir promociones</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-acciones">
+          <button class="boton boton-principal" id="btn-guardar" type="submit">Guardar cliente</button>
+          <button class="boton boton-secundario" id="btn-limpiar" type="button">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" style="margin-top: 1.5rem;">
+      <h2>Lista de Clientes</h2>
+      <div id="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Cédula</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Tipo</th>
+              <th>Contacto</th>
+              <th>Fecha</th>
+              <th>Promociones</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-datos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-footer" id="contacto">
+    <div class="container">
+      <div class="footer-contenido">
+        <div class="footer-info">
+          <h3>EventoPlus - Grupo 6</h3>
+          <p>Proyecto de Desarrollo de Aplicaciones Web - Semestre 6.</p>
+          <p>Estudiante: Charlie Jose Lanche Jimenez</p>
+        </div>
+        <div class="footer-enlaces">
+          <a href="../index.html">Inicio</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2025 EventoPlus. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/crud-clientes.js"></script>
+</body>
+</html>

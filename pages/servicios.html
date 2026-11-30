@@ -8,7 +8,15 @@
   <title>Servicios | EventoPlus</title>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/servicios.css">
-  <style></style>
+  <style>
+    h1 + p {
+      margin-top: 0.35rem;
+    }
+
+    .tarjeta h3 {
+      margin-block: 0.5rem 0.35rem;
+    }
+  </style>
 </head>
 <body>
   <header class="sitio-header">
@@ -26,6 +34,84 @@
   </header>
 
   <main class="container" style="padding-block: 2rem;">
+    <section>
+      <h1>Catálogo de Servicios</h1>
+      <p class="texto-secundario">Explora los servicios de EventoPlus y filtra por categoría. Los precios son referenciales.</p>
+
+      <div class="filtros" id="filtros">
+        <button class="boton boton-principal" type="button" value="Todos">Todos</button>
+        <button class="boton boton-secundario" type="button" value="Salón">Salones</button>
+        <button class="boton boton-secundario" type="button" value="Mantelería">Mantelería</button>
+        <button class="boton boton-secundario" type="button" value="Música">Música</button>
+        <button class="boton boton-secundario" type="button" value="Animación">Animación</button>
+        <button class="boton boton-secundario" type="button" value="Decoración">Decoración</button>
+      </div>
+    </section>
+
+    <section aria-label="Lista de servicios">
+      <div class="catalogo">
+        <article class="panel tarjeta">
+          <span class="etiqueta">Salón</span>
+          <h3>Salón Imperial</h3>
+          <p>Salón climatizado para 200 personas, ideal para bodas y eventos corporativos.</p>
+          <p class="precio">Desde $800</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Salón</span>
+          <h3>Terraza Jardín</h3>
+          <p>Espacio al aire libre con jardín y zona de estacionamiento para 120 invitados.</p>
+          <p class="precio">Desde $500</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Mantelería</span>
+          <h3>Mantelería Clásica</h3>
+          <p>Manteles, cubresillas y servilletas en colores blancos y marfil.</p>
+          <p class="precio">Desde $80</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Mantelería</span>
+          <h3>Mantelería Premium</h3>
+          <p>Telas de satén con camino de mesa y detalles bordados.</p>
+          <p class="precio">Desde $150</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Música</span>
+          <h3>DJ y Sonido</h3>
+          <p>DJ profesional con equipo de sonido y luces para toda la noche.</p>
+          <p class="precio">Desde $180</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Música</span>
+          <h3>Banda en Vivo</h3>
+          <p>Banda de cinco integrantes con repertorio variado para tu evento.</p>
+          <p class="precio">Desde $450</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Animación</span>
+          <h3>Show Infantil</h3>
+          <p>Animadores, juegos y payasos para fiestas infantiles de hasta 3 horas.</p>
+          <p class="precio">Desde $150</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Animación</span>
+          <h3>Hora Loca</h3>
+          <p>Animación con disfraces, luces y música para animar la fiesta.</p>
+          <p class="precio">Desde $120</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Decoración</span>
+          <h3>Decoración Floral</h3>
+          <p>Arreglos florales, arcos y centros de mesa a tu gusto.</p>
+          <p class="precio">Desde $120</p>
+        </article>
+        <article class="panel tarjeta">
+          <span class="etiqueta">Decoración</span>
+          <h3>Globos y Temáticos</h3>
+          <p>Decoración con globos, telones y ambientación según el tema elegido.</p>
+          <p class="precio">Desde $90</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="sitio-footer" id="contacto">
@@ -38,8 +124,8 @@
         </div>
         <div class="footer-enlaces">
           <a href="../index.html">Inicio</a>
-          <a href="#cotizador">Cotizador</a>
-          <a href="#contacto">Contacto</a>
+          <a href="cotizador.html">Cotizador</a>
+          <a href="contacto.html">Contacto</a>
         </div>
       </div>
       <div class="footer-copy">
